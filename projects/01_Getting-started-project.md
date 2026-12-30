@@ -175,12 +175,45 @@ plt.ylabel('Temperature (deg F)');
 
 As we can see in the above plot, when we increase N, the number of time points used in the Euler approximation,
 
-the closer the approximation gets to the analytical solution.
+the closer the approximation gets closer to the analytical solution.
 
 More points gives us a smaller $\Delta t$. 
 
 The approximation gets closer because Euler assumes the slope is constant across each step, but the real slope changes continuously.
 
-```{code-cell} ipython3
++++
 
+b:
+
+For our formula $T(t) =T_a+(T(0)-T_a)e^{-Kt}$,
+
+As t$\rightarrow\infty$,
+
+The exponential term will quickly drop to zero, leaving us with a constant Ta.
+
+So as time goes to infinity, the body temperature will match the room temperature, 65$^{o}$F.
+
+This intuitively makes sense, I think about it this way:
+
+If you leave something warm like a cup of coffee in a room for too long, it will cool to room temperature.
+
+It can't get any warmer since there's no heat flow into it, and it can't get any colder than the room.
+
+
+```{code-cell} ipython3
+#c:
+#if we take T(t)=98.6 and solve the analytical solution for t:
+T_body = 98.6
+t_death = -np.log((T_body - Ta)/(T1 - Ta)) / K #rearranged analytical soln
+
+print('The time of death is t = {:5.2f} hours from 11:00 am'.format(t_death))
+
+#It's more intuitive to put this in clock time.
+clock = 11 + t_death     #time of death in hrs, 24h
+minutes = (clock - 9)*60 #the part after (AM, in mins)
+print('That is {:2.0f} minutes after 9:00 am'.format(minutes))
 ```
+
+So we know the person died at around 9:27 AM.
+
+This is of course an estimate, since we assume perfectly constant room temperature, and since we approximated K.
