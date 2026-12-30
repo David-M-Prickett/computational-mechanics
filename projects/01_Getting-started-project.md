@@ -173,9 +173,13 @@ plt.xlabel('time (hr)')
 plt.ylabel('Temperature (deg F)');
 ```
 
+```{code-cell} ipython3
+
+```
+
 As we can see in the above plot, when we increase N, the number of time points used in the Euler approximation,
 
-the closer the approximation gets closer to the analytical solution.
+the approximation gets closer to the analytical solution.
 
 More points gives us a smaller $\Delta t$. 
 
