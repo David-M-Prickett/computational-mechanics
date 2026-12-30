@@ -475,7 +475,15 @@ From the X array:
 1. Grab the 2nd element in the 1st column.
 2. Grab the 2nd element in the 2nd column.
 
-+++
+```{code-cell} ipython3
+#Grab the 2nd element in the 1st column
+X[1, 0]
+```
+
+```{code-cell} ipython3
+#Grab the 2nd element in the 2nd column.
+X[1,1]
+```
 
 Play with slicing on this array:
 
@@ -501,7 +509,15 @@ From the X array:
 1. Grab the 2nd column.
 2. Grab the 2nd row.
 
-+++
+```{code-cell} ipython3
+#Grab the 2nd column.
+X[:,1]
+```
+
+```{code-cell} ipython3
+#Grab the 2nd row.
+X[1,:]
+```
 
 Let's practice with a 3D array.
 
@@ -542,7 +558,25 @@ From the array named `a_3D`:
 3. Grab the elements of the 1st matrix that exclude the first row and the first column. 
 4. Grab the elements of the 2nd matrix that exclude the last row and the last column.
 
-+++
+```{code-cell} ipython3
+#Grab the two middle elements (17, 18) from the second matrix.
+a_3D[1, 1, 1:3]
+```
+
+```{code-cell} ipython3
+#Grab the last row from both matrices.
+a_3D[:, 2, :]
+```
+
+```{code-cell} ipython3
+#Grab the elements of the 1st matrix that exclude the first row and the first column.
+a_3D[0, 1:3, 1:4]
+```
+
+```{code-cell} ipython3
+#Grab the elements of the 2nd matrix that exclude the last row and the last column.
+a_3D[1, 0:2, 0:3]
+```
 
 ## NumPy == Fast and Clean! 
 
