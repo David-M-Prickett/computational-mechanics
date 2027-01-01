@@ -5,9 +5,9 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.10.3
+    jupytext_version: 1.16.1
 kernelspec:
-  display_name: Python 3
+  display_name: Python 3.8
   language: python
   name: python3
 ---
@@ -195,7 +195,28 @@ Write a Python function that calculates the percentage of missing values for a c
 For the original series, before cleaning, remember that you can access the values with `series.values` (e.g., `abv_series.values`).
 
 ```{code-cell} ipython3
+def percent_missing(series):
+    """ Calculates the percentage of missing values in a data series.
 
+    Arguments
+    ---------
+    series : pandas Series, original data before cleaning.
+
+    Returns
+    -------
+    percent : float, percentage of missing values.
+    """
+
+    total = len(series)
+    good = len(series.dropna())
+    percent = (1 - good/total) * 100
+
+    return percent
+```
+
+```{code-cell} ipython3
+print('abv missing: {:.2f} %'.format(percent_missing(abv_series)))
+print('ibu missing: {:.2f} %'.format(percent_missing(ibu_series)))
 ```
 
 > __Important__:
@@ -423,11 +444,20 @@ def var_pythonic(array):
     var   : float, variance of the array .
     """
     
+    #sum_sqr = 0 
+    mean = np.mean(array)
+    
+    sum_sqr = np.sum((array - mean)**2)
+    
+    N = len(array)
+    var = sum_sqr / (N - 1)
+    
     return var
 ```
 
 ```{code-cell} ipython3
-
+print(sample_var(abv))
+print(var_pythonic(abv))
 ```
 
 You have the sample variance, so you take its square root to get the
@@ -645,7 +675,8 @@ how the following piece of code works.
 2. Check what happens if you sum booleans. For example, `True + True`, `True + False` and so on.
 
 ```{code-cell} ipython3
-
+np.logical_and(1<ibu_clean, ibu_clean<4)
+#True + False
 ```
 
 Now, using the same idea, you will calculate the number of elements in each interval of width $(1\sigma, 2\sigma, 3\sigma)$, and get the corresponding percentage. 
