@@ -5,9 +5,9 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.10.3
+    jupytext_version: 1.16.1
 kernelspec:
-  display_name: Python 3
+  display_name: Python 3.8
   language: python
   name: python3
 ---
@@ -240,7 +240,7 @@ You will.
 2. Compute the variance and standard deviation for the variable `ibu`.
 
 ```{code-cell} ipython3
-?np.std
+#?np.std
 ```
 
 ```{code-cell} ipython3
@@ -584,3 +584,7 @@ for i, txt in enumerate(list(style_counts.index.values)):
 3. 40 years of boxplots (2011). Hadley Wickham and Lisa Stryjewski, _Am. Statistician_. [PDF available](http://vita.had.co.nz/papers/boxplots.pdf)
 4. [John Wilder Tukey](https://www.britannica.com/biography/John-Wilder-Tukey), Encyclopædia Britannica.
 5. John W. Tukey: His life and professional contributions (2002). David R. Brillinger, _Ann. Statistics_. [PDF available](https://www.stat.berkeley.edu/~brill/Papers/life.pdf)
+
+```{code-cell} ipython3
+
+```
